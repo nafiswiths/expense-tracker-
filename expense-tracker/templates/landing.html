@@ -18,7 +18,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
-            <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+            <button type="button" class="btn-ghost" id="open-demo">See how it works</button>
         </div>
     </div>
     <div class="hero-visual">
@@ -61,6 +61,18 @@
     </div>
 </section>
 
+{# Placeholder video: replace the ID in data-src with the real demo #}
+<dialog class="video-modal" id="demo-modal" aria-label="See how Spendly works">
+    <form method="dialog">
+        <button class="video-close" aria-label="Close video">&times;</button>
+    </form>
+    <iframe class="video-frame" title="How Spendly works"
+            data-src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen></iframe>
+</dialog>
+
 <section class="features">
     <div class="features-inner">
         <div class="feature-card">
@@ -89,4 +101,23 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const demoModal = document.getElementById("demo-modal");
+    const demoFrame = demoModal.querySelector("iframe");
+
+    // Load the video only when opened, and unload it on close so it stops playing
+    document.getElementById("open-demo").addEventListener("click", () => {
+        demoFrame.src = demoFrame.dataset.src;
+        demoModal.showModal();
+    });
+    demoModal.addEventListener("close", () => demoFrame.removeAttribute("src"));
+
+    // Clicking the backdrop closes the video
+    demoModal.addEventListener("click", (event) => {
+        if (event.target === demoModal) demoModal.close();
+    });
+</script>
 {% endblock %}
